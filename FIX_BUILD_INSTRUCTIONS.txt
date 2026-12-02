@@ -1,0 +1,14 @@
+NOVA V3 - GitHub Actions build fix
+
+IMPORTANT:
+1. Upload/replace the repository contents with the contents of this ZIP's NOVA-V3 folder.
+2. In GitHub, open .github/workflows and confirm the old blank.yml has been replaced by this blank.yml.
+3. There should be only one Android build workflow in that folder (this package contains blank.yml only).
+4. Commit the changes, then open Actions and run the newest "NOVA Android Build" workflow.
+5. The workflow explicitly installs Gradle 8.9 and prints/checks its version before assembleDebug.
+6. On success, download the artifact named NOVA-debug-APK.
+
+Why this change:
+- The uploaded source package had android.yml, while the failed GitHub run shown by the user was named blank.yml.
+- The source package did not include gradlew or gradle-wrapper.jar, so this workflow deliberately uses the Gradle 8.9 installation configured by setup-gradle rather than invoking a missing wrapper.
+- This workflow does not claim that the APK has been built locally; the actual build happens on GitHub Actions.
